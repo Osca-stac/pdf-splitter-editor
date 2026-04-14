@@ -1,0 +1,6 @@
+{
+  "name": "PDF Splitter & Editor",
+  "description": "A tool to split, merge, insert, and remove pages from PDF files.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
