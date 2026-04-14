@@ -354,10 +354,10 @@ export default function PDFEditor() {
 
   if (!pdfUrl) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[calc(100vh-4rem)] p-8">
+      <div className="flex flex-col items-center justify-center min-h-[calc(100vh-4rem)] p-4 sm:p-8">
         <div
           className={cn(
-            "w-full max-w-2xl p-12 border-2 border-dashed rounded-2xl transition-colors duration-200 ease-in-out flex flex-col items-center justify-center text-center cursor-pointer",
+            "w-full max-w-2xl p-8 sm:p-12 border-2 border-dashed rounded-2xl transition-colors duration-200 ease-in-out flex flex-col items-center justify-center text-center cursor-pointer",
             isDragging ? "border-blue-500 bg-blue-50" : "border-gray-300 hover:border-gray-400 bg-gray-50 hover:bg-gray-100"
           )}
           onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
@@ -365,10 +365,10 @@ export default function PDFEditor() {
           onDrop={handleDrop}
           onClick={() => fileInputRef.current?.click()}
         >
-          <Upload className="w-16 h-16 text-gray-400 mb-4" />
-          <h3 className="text-xl font-semibold text-gray-900 mb-2">Upload a PDF</h3>
-          <p className="text-gray-500 mb-6">Drag and drop your PDF here, or click to browse</p>
-          <button className="px-6 py-2.5 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors">
+          <Upload className="w-12 h-12 sm:w-16 sm:h-16 text-gray-400 mb-4" />
+          <h3 className="text-lg sm:text-xl font-semibold text-gray-900 mb-2">Upload a PDF</h3>
+          <p className="text-sm sm:text-base text-gray-500 mb-6">Drag and drop your PDF here, or click to browse</p>
+          <button className="px-5 py-2 sm:px-6 sm:py-2.5 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors text-sm sm:text-base">
             Select File
           </button>
           <input
@@ -386,8 +386,8 @@ export default function PDFEditor() {
   return (
     <div className="flex flex-col h-[calc(100vh-4rem)]">
       {/* Toolbar */}
-      <div className="flex-none bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between sticky top-0 z-10">
-        <div className="flex items-center gap-3">
+      <div className="flex-none bg-white border-b border-gray-200 px-3 py-2 sm:px-6 sm:py-4 flex items-center justify-between gap-2 sticky top-0 z-10 overflow-x-auto">
+        <div className="flex items-center gap-1 sm:gap-3 flex-shrink-0">
           <button
             onClick={() => setPdfBytes(null)}
             className="p-2 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-lg transition-colors"
@@ -395,26 +395,26 @@ export default function PDFEditor() {
           >
             <X className="w-5 h-5" />
           </button>
-          <div className="h-6 w-px bg-gray-300 mx-1" />
+          <div className="h-6 w-px bg-gray-300 mx-0.5 sm:mx-1" />
           <button
             onClick={handleUndo}
             disabled={history.length === 0}
             className={cn(
-              "flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-lg transition-colors",
+              "flex items-center gap-1.5 px-2 py-2 sm:px-3 text-sm font-medium rounded-lg transition-colors",
               history.length === 0 ? "text-gray-400 cursor-not-allowed" : "text-gray-700 hover:bg-gray-100"
             )}
             title="Undo last action"
           >
             <Undo className="w-4 h-4" />
-            Undo
+            <span className="hidden sm:inline">Undo</span>
           </button>
-          <div className="h-6 w-px bg-gray-300 mx-1" />
+          <div className="h-6 w-px bg-gray-300 mx-0.5 sm:mx-1" />
           <button
             onClick={() => addPdfInputRef.current?.click()}
-            className="flex items-center gap-2 px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 rounded-lg transition-colors"
+            className="flex items-center gap-1.5 px-2 py-2 sm:px-3 text-sm font-medium text-gray-700 hover:bg-gray-100 rounded-lg transition-colors"
           >
             <FilePlus className="w-4 h-4" />
-            Add PDF
+            <span className="hidden sm:inline">Add PDF</span>
           </button>
           <input
             type="file"
@@ -425,55 +425,55 @@ export default function PDFEditor() {
           />
           <button
             onClick={() => insertBlankPage(-1)}
-            className="flex items-center gap-2 px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 rounded-lg transition-colors"
+            className="flex items-center gap-1.5 px-2 py-2 sm:px-3 text-sm font-medium text-gray-700 hover:bg-gray-100 rounded-lg transition-colors"
           >
             <Plus className="w-4 h-4" />
-            Blank Page
+            <span className="hidden sm:inline">Blank Page</span>
           </button>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-1 sm:gap-3 flex-shrink-0">
           {selectedPages.size > 0 && (
             <>
-              <span className="text-sm text-gray-500 font-medium px-2">
-                {selectedPages.size} selected
+              <span className="text-xs sm:text-sm text-gray-500 font-medium px-1 sm:px-2 whitespace-nowrap">
+                {selectedPages.size} <span className="hidden sm:inline">selected</span>
               </span>
               <button
                 onClick={extractSelectedPages}
-                className="flex items-center gap-2 px-3 py-2 text-sm font-medium text-blue-700 bg-blue-50 hover:bg-blue-100 rounded-lg transition-colors"
+                className="flex items-center gap-1.5 px-2 py-2 sm:px-3 text-sm font-medium text-blue-700 bg-blue-50 hover:bg-blue-100 rounded-lg transition-colors"
               >
                 <Scissors className="w-4 h-4" />
-                Extract
+                <span className="hidden sm:inline">Extract</span>
               </button>
               <button
                 onClick={removeSelectedPages}
-                className="flex items-center gap-2 px-3 py-2 text-sm font-medium text-red-700 bg-red-50 hover:bg-red-100 rounded-lg transition-colors"
+                className="flex items-center gap-1.5 px-2 py-2 sm:px-3 text-sm font-medium text-red-700 bg-red-50 hover:bg-red-100 rounded-lg transition-colors"
               >
                 <Trash2 className="w-4 h-4" />
-                Delete
+                <span className="hidden sm:inline">Delete</span>
               </button>
-              <div className="h-6 w-px bg-gray-300 mx-1" />
+              <div className="h-6 w-px bg-gray-300 mx-0.5 sm:mx-1" />
             </>
           )}
           <button
             onClick={() => setShowPreview(true)}
-            className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 hover:bg-gray-50 rounded-lg transition-colors shadow-sm"
+            className="flex items-center gap-1.5 px-2 py-2 sm:px-4 text-sm font-medium text-gray-700 bg-white border border-gray-300 hover:bg-gray-50 rounded-lg transition-colors shadow-sm"
           >
             <Eye className="w-4 h-4" />
-            Preview
+            <span className="hidden sm:inline">Preview</span>
           </button>
           <button
             onClick={downloadCurrentPdf}
-            className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors shadow-sm"
+            className="flex items-center gap-1.5 px-2 py-2 sm:px-4 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors shadow-sm"
           >
             <Download className="w-4 h-4" />
-            Download PDF
+            <span className="hidden sm:inline">Download PDF</span>
           </button>
         </div>
       </div>
 
       {/* Workspace */}
-      <div className="flex-1 overflow-auto bg-gray-100 p-8">
+      <div className="flex-1 overflow-auto bg-gray-100 p-3 sm:p-5 md:p-8">
         {isLoading && (
           <div className="fixed inset-0 bg-white/50 backdrop-blur-sm z-50 flex items-center justify-center">
             <div className="animate-spin rounded-full h-12 w-12 border-4 border-blue-600 border-t-transparent"></div>
@@ -490,7 +490,7 @@ export default function PDFEditor() {
             </div>
           }
         >
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-6">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-5 md:gap-6">
             {Array.from(new Array(numPages), (el, index) => (
               <div
                 key={`page_${index}_${pdfBytes?.length}`} // Force re-render when pdf changes
@@ -615,10 +615,10 @@ export default function PDFEditor() {
                 }
               >
                 {Array.from(new Array(numPages), (el, index) => (
-                  <div key={`preview_page_${index}`} className="bg-white shadow-xl">
+                  <div key={`preview_page_${index}`} className="bg-white shadow-xl w-full max-w-3xl">
                     <Page
                       pageNumber={index + 1}
-                      width={800}
+                      width={Math.min(800, typeof window !== 'undefined' ? window.innerWidth - 64 : 800)}
                       renderTextLayer={false}
                       renderAnnotationLayer={false}
                     />
